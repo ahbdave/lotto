@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>AstroPredict</title>
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <link rel="manifest" href="manifest.json">
+</head>
+<body>
+
+    <div id="permission-gate" class="gate-overlay">
+        <div class="gate-card">
+            <div class="gate-icon">🔮</div>
+            <h2>Security & Cosmic Alignment</h2>
+            <p>To compute personalized root frequencies and receive time-sensitive alerts before windows close, AstroPredict requires active permissions.</p>
+            <button id="btn-grant-permissions" class="primary-btn" onclick="document.getElementById('permission-gate').style.display='none'; document.getElementById('app-shell').classList.remove('blur-active'); console.log('Explicit hard-wired inline gate clear executed!');">Enable Camera & Notification Access</button>
+        </div>
+    </div>
+
+    <div id="daily-astro-modal" class="modal-overlay hidden">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3>🌟 Daily Astro Alignment</h3>
+                <span class="close-modal-btn" onclick="closeAstroModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <p id=\"daily-astro-text\">Loading celestial currents...</p>
+                <button class="read-more-btn" onclick="expandAstroInfo()">View Cosmic Chart Properties</button>
+                <div id="expanded-astro-text" class="hidden-detail-box hidden">
+                    <p>Current transit alignments favor secondary root calculations. Avoid running standard matrices during Void of Course Moon periods.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="app-shell" class="app-container blur-active">
+        
+        <header class="app-header">
+            <div class="brand-zone">
+                <span class="brand-logo">🔮</span>
+                <h1 class="brand-title">AstroPredict</h1>
+            </div>
+            <div class="wallet-badge">
+                <span class="coin-icon">🪙</span>
+                <span id="header-coin-balance" class="balance-text">5</span>
+                <span class="balance-label">Coins</span>
+            </div>
+        </header>
+
+        <div class="marquee-wrapper">
+            <div id="marquee-ticker" class="marquee-content">
+                </div>
+        </div>
+
+        <main class="app-main-content">
+
+            <section id="view-landing" class="app-view">
+                
+                <div class="main-lotto-hero">
+                    <div class="hero-header-row">
+                        <img class="hero-state-logo" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQNACYn900UjsvXF0lk0qeAYVyb2PfLod14bw&s" alt="Kerala State Logo">
+                        <div class="hero-title-block">
+                            <h3>KERALA DAILY STATE</h3>
+                            <p>Vedic Generation Engine Matrix</p>
+                        </div>
+                    </div>
+                    
+                    <div class="hero-timer-strip">
+                        <span class="timer-label">Cosmic Window Closes In:</span>
+                        <span class="timer-countdown" data-state="Kerala">--m : --s</span>
+                    </div>
+
+                    <div class="hero-results-table">
+                        <div class="result-row">
+                            <span class="row-label">🔸 Engine Run Prediction:</span>
+                            <span id="kerala-pred" class="row-value numeric-accent">------</span>
+                        </div>
+                        <div class="result-row border-top-dash">
+                            <span class="row-label">🏛️ Real Official Outcome:</span>
+                            <span id="kerala-real" class="row-value numeric-success">------</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lotto-dual-grid">
+                    
+                    <div class="grid-lotto-card" data-state-id="2">
+                        <div class="grid-card-header">
+                            <img class="state-card-logo" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR5RNxufvjbXi6gOtGpaRmu-WXClTEQJGyWAA&s" alt="West Bengal Logo">
+                            <h4>West Bengal</h4>
+                        </div>
+                        <div class="grid-countdown" data-state="West Bengal">--m : --s</div>
+                        <div class="grid-mini-mirror"><span id="wb-real">Loading...</span></div>
+                    </div>
+
+                    <div class="grid-lotto-card" data-state-id="3">
+                        <div class="grid-card-header">
+                            <img class="state-card-logo" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQvaeKnyKFoOaipkzyOEBEubEuvC-4Gd5pJPw&s" alt="Nagaland Logo">
+                            <h4>Nagaland</h4>
+                        </div>
+                        <div class="grid-countdown" data-state="Nagaland">--m : --s</div>
+                        <div class="grid-mini-mirror"><span id="nagaland-real">Loading...</span></div>
+                    </div>
+
+                    <div class="grid-lotto-card" data-state-id="4">
+                        <div class="grid-card-header">
+                            <img class="state-card-logo" src="https://www.lottoanalyst.com/assets/punjab-state-lottery-logo.jpg" alt="Punjab Logo">
+                            <h4>Punjab</h4>
+                        </div>
+                        <div class="grid-countdown" data-state="Punjab">--m : --s</div>
+                        <div class="grid-mini-mirror"><span id="punjab-real">Loading...</span></div>
+                    </div>
+
+                    <div class="grid-lotto-card" data-state-id="5">
+                        <div class="grid-card-header">
+                            <img class="state-card-logo" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQqNY7dRWt-Mm5VGfYhqwAY8SFtQacHY2OJQw&s" alt="Sikkim Logo">
+                            <h4>Sikkim</h4>
+                        </div>
+                        <div class="grid-countdown" data-state="Sikkim">--m : --s</div>
+                        <div class="grid-mini-mirror"><span id="sikkim-real">Loading...</span></div>
+                    </div>
+
+                    <div class="grid-lotto-card" data-state-id="6">
+                        <div class="grid-card-header">
+                            <img class="state-card-logo" src="https://static.johnnybet.com/uploads/v2/en/other/cropped/1719995027/mizoram-state-lottery-ticket-code.png" alt="Mizoram Logo">
+                            <h4>Mizoram</h4>
+                        </div>
+                        <div class="grid-countdown" data-state="Mizoram">--m : --s</div>
+                        <div class="grid-mini-mirror"><span id="mizoram-real">Loading...</span></div>
+                    </div>
+
+                    <div class="grid-lotto-card" data-state-id="7">
+                        <div class="grid-card-header">
+                            <img class="state-card-logo" src="https://yt3.googleusercontent.com/efMqwZfa0lUzzRj-0F8ZrlZd-Wf3rReFE2Zw3dPJvo0sougia89AuxQMYbRPu6qhKdsEe3lgdec=s900-c-k-c0x00ffffff-no-rj" alt="Meghalaya Logo" onerror="this.src='https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQNACYn900UjsvXF0lk0qeAYVyb2PfLod14bw&s'">
+                            <h4>Meghalaya</h4>
+                        </div>
+                        <div class="grid-countdown" data-state="Meghalaya">--m : --s</div>
+                        <div class="grid-mini-mirror"><span id="meghalaya-real">Loading...</span></div>
+                    </div>
+
+                    <div class="grid-lotto-card" data-state-id="8">
+                        <div class="grid-card-header">
+                            <img class="state-card-logo" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQSSyumqP3wV1BKFbQnxwH9Y4YaZOCFR5HiVQ&s" alt="Assam Logo">
+                            <h4>Assam</h4>
+                        </div>
+                        <div class="grid-countdown" data-state="Assam">--m : --s</div>
+                        <div class="grid-mini-mirror"><span id="assam-real">Loading...</span></div>
+                    </div>
+
+                    <div class="grid-lotto-card" data-state-id="9">
+                        <div class="grid-card-header">
+                            <img class="state-card-logo" src="https://i.ytimg.com/vi/1hr_oCWc4zQ/hqdefault.jpg" alt="Goa Logo">
+                            <h4>Goa</h4>
+                        </div>
+                        <div class="grid-countdown" data-state="Goa">--m : --s</div>
+                        <div class="grid-mini-mirror"><span id="goa-real">Loading...</span></div>
+                    </div>
+
+                    <div class="grid-lotto-card" data-state-id="10">
+                        <div class="grid-card-header">
+                            <img class="state-card-logo" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTk2emgkAlW_lH7y6QDl6pLMKUFSo5eWv0M4g&s" alt="Manipur Logo">
+                            <h4>Manipur</h4>
+                        </div>
+                        <div class="grid-countdown" data-state="Manipur">--m : --s</div>
+                        <div class="grid-mini-mirror"><span id="mn-real">Match: 5284</span></div>
+                    </div>
+
+                    <div class="grid-lotto-card" data-state-id="11">
+                        <div class="grid-card-header">
+                            <img class="state-card-logo" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRs-sZMpOeO1n42NC9Rcwx7g2oWqS3A_P0txw&s" alt="Maharashtra Logo">
+                            <h4>Maharashtra</h4>
+                        </div>
+                        <div class="grid-countdown" data-state="Maharashtra">--m : --s</div>
+                        <div class="grid-mini-mirror"><span id="mh-real">Match: 44873</span></div>
+                    </div>
+
+                    <div class="grid-lotto-card" data-state-id="12">
+                        <div class="grid-card-header">
+                            <img class="state-card-logo" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQX1145vik5_5-IT2wk5BaPbDMW5H1O0vDoKQ&s" alt="Madhya Pradesh Logo">
+                            <h4>Madhya Pradesh</h4>
+                        </div>
+                        <div class="grid-countdown" data-state="Madhya Pradesh">--m : --s</div>
+                        <div class="grid-mini-mirror"><span id="mp-real">Match: 94683</span></div>
+                    </div>
+
+                    <div class="grid-lotto-card" data-state-id="13">
+                        <div class="grid-card-header">
+                            <img class="state-card-logo" src="https://www.arunachalstatelotteries.in/images/logo.png" alt="Arunachal Pradesh Logo">
+                            <h4>Arunachal Pradesh</h4>
+                        </div>
+                        <div class="grid-countdown" data-state="Arunachal Pradesh">--m : --s</div>
+                        <div class="grid-mini-mirror"><span id="ar-real">Match: 83111</span></div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="view-prediction" class="app-view hidden">
+                <div class="engine-workspace-card">
+                    <div class="form-header-area">
+                        <h3>Vedic Core Frequency Calculator</h3>
+                        <p>Select target destination zone to link dynamic solar numbers</p>
+                    </div>
+
+                    <div class="form-element-block">
+                        <label for="prediction-state-select">Active Lottery Target State</label>
+                        <select id="prediction-state-select" class="form-dropdown-control">
+                            <option value="1">Kerala Daily Draw (Default Master)</option>
+                            <option value="2">West Bengal State Scheme</option>
+                            <option value="3">Nagaland Dear Scheme</option>
+                            <option value="4">Punjab State Labhlaxmi</option>
+                            <option value="5">Sikkim Dear Government</option>
+                        </select>
+                    </div>
+
+                    <div class="engine-trigger-grid">
+                        <button id="btn-run-standard" class="engine-btn standard-tint">
+                            <span class="btn-icon-lead">🌌</span>
+                            <div class="btn-label-stack">
+                                <strong>Compute Standard</strong>
+                                <span>Costs 1 Coin Token</span>
+                            </div>
+                        </button>
+
+                        <button id="btn-run-bumper" class="engine-btn bumper-tint">
+                            <span class="btn-icon-lead">💥</span>
+                            <div class="btn-label-stack">
+                                <strong>Bumper Synthesis</strong>
+                                <span>Costs 3 Coin Tokens</span>
+                            </div>
+                        </button>
+                    </div>
+
+                    <div id="generated-ticket-display" class="ticket-output-envelope hidden">
+                        <p class="envelope-meta-title">Celestial Root Frequency Outputs:</p>
+                        <div class="ticket-punch-strip">
+                            <span id="ticket-number-output" class="punched-digits">------</span>
+                        </div>
+                        <p class="envelope-meta-footer">⚠️ Window expires at next regional structural sequence reset</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="view-profile" class="app-view hidden">
+                <div class="profile-layout-container">
+                    
+                    <div class="profile-card-identity">
+                        <div class="avatar-view-frame">
+                            <div id="camera-placeholder" class="avatar-fallback-icon">👤</div>
+                            <video id="front-cam-stream" autoplay playsinline class="video-stream-element hidden"></video>
+                            <canvas id="profile-pic-canvas" class="captured-profile-canvas hidden"></canvas>
+                        </div>
+                        <div class="identity-text-stack">
+                            <h3 id="profile-user-name">Rajesh Kumar</h3>
+                            <p id="profile-user-details">DOB: 1988-11-05 | Zodiac Node: Rahu</p>
+                        </div>
+                    </div>
+
+                    <div class="recharge-bridge-box">
+                        <h4>Token Wallet Balance Hub</h4>
+                        <div class="input-group">
+                            <input type="text" id="input-token-redeem" class="form-input" placeholder="Paste ASTRO-XXXX-XX Code">
+                            <button onclick="redeemTokenCode()" class="redeem-btn">Redeem</button>
+                        </div>
+                        <a href="https://wa.me/919999999999?text=I%20want%20to%20recharge%20my%20AstroPredict%20Wallet" target="_blank" class=\"whatsapp-btn\">
+                            💬 Recharge Balance Via WhatsApp Securely
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <nav class="bottom-nav-bar">
+            <button class="nav-item active" onclick="switchView('view-landing', this)">
+                <span class="nav-icon">🏠</span><span class="nav-label">Home</span>
+            </button>
+            <button class="nav-item" onclick=\"switchView('view-prediction', this)\">
+                <span class="nav-icon">🔮</span><span class="nav-label">Engine</span>
+            </button>
+            <button class="nav-item" onclick="switchView('view-profile', this)">
+                <span class="nav-icon">👤</span><span class="nav-label">Profile</span>
+            </button>
+        </nav>
+
+    </div>
+
+    <script src="assets/js/app.js"></script>
+</body>
+</html>

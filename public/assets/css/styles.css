@@ -1,0 +1,768 @@
+/* ==========================================\n   GLOBAL DESIGN VARIABLES & APPBODY RULES\n   ========================================== */
+:root {
+    --bg-cosmic: #0a0e1a;          /* Deep space indigo night background */
+    --surface-card: #141b2d;       /* Dark grey-blue metallic card surface */
+    --accent-gold: #f1c40f;        /* Astrological shining gold highlight */
+    --premium-crimson: #c0392b;    /* High-value bumper callout red */
+    --text-primary: #f5f6fa;       /* Off-white readable text */
+    --text-secondary: #a0a7b5;     /* Slate grey detail text */
+    --system-green: #2ecc71;       /* Match ticket validation success green */
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    background-color: var(--bg-cosmic);
+    color: var(--text-primary);
+    overflow: hidden; /* Prevents awkward elastic double-scrolling on mobile devices */
+    position: fixed;
+    width: 100vw;
+    height: 100vh;
+}
+
+/* ==========================================\n   THE HARD SECURITY PERMISSIONS GATE OVERLAY\n   ========================================== */
+.gate-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(6, 9, 18, 0.96);
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.gate-card {
+    background-color: var(--surface-card);
+    border: 1px solid rgba(241, 196, 15, 0.15);
+    border-radius: 16px;
+    width: 100%;
+    max-width: 360px;
+    padding: 30px 24px;
+    text-align: center;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.6);
+    animation: scaleUp 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
+}
+
+.gate-icon {
+    font-size: 42px;
+    margin-bottom: 16px;
+    animation: floatAnimation 3s ease-in-out infinite;
+}
+
+.gate-card h2 {
+    font-size: 20px;
+    color: var(--accent-gold);
+    margin-bottom: 12px;
+    font-weight: 700;
+}
+
+.gate-card p {
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.5;
+    margin-bottom: 26px;
+}
+
+.primary-btn {
+    width: 100%;
+    background: linear-gradient(135deg, #f1c40f, #d4ac0d);
+    color: #0a0e1a;
+    border: none;
+    padding: 14px 18px;
+    font-size: 14px;
+    font-weight: 700;
+    border-radius: 25px;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(241, 196, 15, 0.3);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.primary-btn:active {
+    transform: scale(0.98);
+    box-shadow: 0 2px 6px rgba(241, 196, 15, 0.2);
+}
+
+/* ==========================================\n   GLOBAL REUSABLE POPOPS & DIALOG SHELLS\n   ========================================== */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.8);
+    z-index: 9000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.modal-card {
+    background-color: var(--surface-card);
+    border-radius: 12px;
+    width: 100%;
+    max-width: 340px;
+    border: 1px solid rgba(255,255,255,0.08);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 16px;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+
+.modal-header h3 {
+    font-size: 15px;
+    color: var(--accent-gold);
+}
+
+.close-modal-btn {
+    font-size: 22px;
+    color: var(--text-secondary);
+    cursor: pointer;
+}
+
+.modal-body {
+    padding: 16px;
+}
+
+.modal-body p {
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--text-primary);
+    margin-bottom: 14px;
+}
+
+.read-more-btn {
+    background: transparent;
+    border: 1px solid rgba(241, 196, 15, 0.4);
+    color: var(--accent-gold);
+    padding: 8px 12px;
+    border-radius: 4px;
+    font-size: 12px;
+    cursor: pointer;
+    width: 100%;
+}
+
+.hidden-detail-box {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px dashed rgba(255,255,255,0.1);
+}
+
+/* ==========================================\n   APPLICATION STRUCTURAL CONTAINER MASTER\n   ========================================== */
+.app-container {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--bg-cosmic);
+}
+
+.app-header {
+    height: 56px;
+    background-color: var(--surface-card);
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 16px;
+    flex-shrink: 0;
+}
+
+.brand-zone {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.brand-logo {
+    font-size: 20px;
+}
+
+.brand-title {
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: -0.3px;
+    background: linear-gradient(90deg, #ffffff, var(--accent-gold));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.wallet-badge {
+    background: rgba(241, 196, 15, 0.1);
+    border: 1px solid rgba(241, 196, 15, 0.25);
+    padding: 5px 12px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.coin-icon {
+    font-size: 13px;
+}
+
+.balance-text {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--accent-gold);
+}
+
+.balance-label {
+    font-size: 11px;
+    color: var(--text-secondary);
+    margin-left: 1px;
+}
+
+/* ==========================================\n   INFINITE MARQUEE SOCIAL PROOF STREAM\n   ========================================== */
+.marquee-wrapper {
+    height: 32px;
+    background-color: #0e1424;
+    border-bottom: 1px solid rgba(255,255,255,0.03);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.marquee-content {
+    display: flex;
+    white-space: nowrap;
+    gap: 35px;
+    padding-left: 20px;
+    animation: slideTicker 35s linear infinite;
+}
+
+.ticker-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    color: var(--text-primary);
+    font-weight: 500;
+}
+
+.ticker-item img {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1px solid var(--accent-gold);
+}
+
+/* ==========================================\n   CORE SCROLLABLE WORKSPACE & RUNTIME VIEWS\n   ========================================== */
+.app-main-content {
+    flex: 1;
+    overflow-y: auto;
+    padding: 14px;
+    padding-bottom: 80px; /* Safe clearing for navigation bar overlapping blocks */
+    -webkit-overflow-scrolling: touch;
+}
+
+.app-view {
+    width: 100%;
+    animation: fadeInView 0.25s ease-out both;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* ==========================================\n   VIEW 1 ELEMENTS: HERO & DUAL-GRID CONTROLS\n   ========================================== */
+.main-lotto-hero {
+    background: linear-gradient(145deg, #161f33, #0f1626);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 14px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+}
+
+.hero-header-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.hero-state-logo {
+    width: 48px;
+    height: 48px;
+    border-radius: 8px;
+    object-fit: cover;
+    background-color: #fff;
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+.hero-title-block h3 {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: 0.2px;
+}
+
+.hero-title-block p {
+    font-size: 11px;
+    color: var(--text-secondary);
+    margin-top: 1px;
+}
+
+.hero-timer-strip {
+    background: rgba(0,0,0,0.25);
+    padding: 8px 12px;
+    border-radius: 6px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+    border-left: 3px solid var(--accent-gold);
+}
+
+.timer-label {
+    font-size: 11px;
+    color: var(--text-secondary);
+}
+
+.timer-countdown {
+    font-size: 13px;
+    font-weight: 800;
+    font-family: monospace;
+}
+
+.hero-results-table {
+    background: rgba(0,0,0,0.15);
+    border-radius: 6px;
+    padding: 4px 10px;
+}
+
+.result-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+}
+
+.border-top-dash {
+    border-top: 1px dashed rgba(255,255,255,0.08);
+}
+
+.row-label {
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+.row-value {
+    font-size: 15px;
+    font-weight: 800;
+    font-family: monospace;
+    letter-spacing: 0.5px;
+}
+
+.numeric-accent {
+    color: var(--accent-gold);
+}
+
+.numeric-success {
+    color: var(--system-green);
+}
+
+/* THE SEAMLESS DUAL COLUMN LOWER MATRIX GRID */
+.lotto-dual-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+
+.grid-lotto-card {
+    background-color: var(--surface-card);
+    border: 1px solid rgba(255,255,255,0.04);
+    border-radius: 10px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 105px;
+}
+
+.grid-card-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.state-card-logo {
+    width: 22px;
+    height: 22px;
+    border-radius: 4px;
+    object-fit: cover;
+    background-color: #fff;
+    border: 1px solid rgba(255,255,255,0.05);
+}
+
+.grid-card-header h4 {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.grid-countdown {
+    font-size: 11px;
+    font-weight: 700;
+    font-family: monospace;
+    margin-bottom: 8px;
+}
+
+.grid-mini-mirror {
+    font-size: 11px;
+    color: var(--text-secondary);
+    background: rgba(0, 0, 0, 0.3);
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-family: monospace;
+    text-align: left;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* ==========================================\n   VIEW 2 ELEMENTS: PREDICTION GENERATOR CORE\n   ========================================== */
+.engine-workspace-card {
+    background-color: var(--surface-card);
+    border: 1px solid rgba(255,255,255,0.05);
+    border-radius: 12px;
+    padding: 20px 16px;
+}
+
+.form-header-area {
+    margin-bottom: 18px;
+}
+
+.form-header-area h3 {
+    font-size: 16px;
+    color: var(--text-primary);
+}
+
+.form-header-area p {
+    font-size: 11px;
+    color: var(--text-secondary);
+    margin-top: 2px;
+}
+
+.form-element-block {
+    margin-bottom: 20px;
+}
+
+.form-element-block label {
+    display: block;
+    font-size: 12px;
+    color: var(--text-secondary);
+    margin-bottom: 6px;
+    font-weight: 600;
+}
+
+.form-dropdown-control {
+    width: 100%;
+    background-color: #0a0e1a;
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 6px;
+    padding: 11px;
+    color: #fff;
+    font-size: 13px;
+    outline: none;
+}
+
+.engine-trigger-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-bottom: 22px;
+}
+
+.engine-btn {
+    border: none;
+    border-radius: 8px;
+    padding: 14px 10px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-align: left;
+    transition: filter 0.2s ease;
+}
+
+.engine-btn:active {
+    filter: brightness(0.85);
+}
+
+.standard-tint {
+    background-color: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    color: #fff;
+}
+
+.bumper-tint {
+    background: linear-gradient(135deg, #c0392b, #962d22);
+    color: #fff;
+}
+
+.btn-icon-lead {
+    font-size: 20px;
+}
+
+.btn-label-stack strong {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.btn-label-stack span {
+    font-size: 10px;
+    opacity: 0.7;
+}
+
+.ticket-output-envelope {
+    background: linear-gradient(180deg, #0d1322 0%, #060912 100%);
+    border: 1px dashed rgba(241, 196, 15, 0.3);
+    border-radius: 8px;
+    padding: 16px;
+    text-align: center;
+    animation: scaleUp 0.3s ease-out both;
+}
+
+.envelope-meta-title {
+    font-size: 11px;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+}
+
+.ticket-punch-strip {
+    margin: 12px 0;
+    background: rgba(241, 196, 15, 0.04);
+    padding: 10px;
+    border-radius: 4px;
+}
+
+.punched-digits {
+    font-size: 26px;
+    font-weight: 900;
+    font-family: monospace;
+    letter-spacing: 4px;
+    color: var(--accent-gold);
+}
+
+.envelope-meta-footer {
+    font-size: 10px;
+    color: rgba(160, 167, 181, 0.6);
+}
+
+/* ==========================================\n   VIEW 3 ELEMENTS: USER ACCOUNT PROFILE SETUP\n   ========================================== */
+.profile-layout-container {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.profile-card-identity {
+    background-color: var(--surface-card);
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.04);
+    padding: 16px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.avatar-view-frame {
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    background-color: #0a0e1a;
+    border: 2px solid var(--accent-gold);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+    flex-shrink: 0;
+}
+
+.avatar-fallback-icon {
+    font-size: 22px;
+    color: var(--text-secondary);
+}
+
+.video-stream-element, .captured-profile-canvas {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+.identity-text-stack h3 {
+    font-size: 15px;
+    color: var(--text-primary);
+}
+
+.identity-text-stack p {
+    font-size: 11px;
+    color: var(--text-secondary);
+    margin-top: 2px;
+}
+
+.recharge-bridge-box {
+    background-color: var(--surface-card);
+    border-radius: 12px;
+    padding: 16px;
+    border: 1px solid rgba(255,255,255,0.04);
+}
+
+.recharge-bridge-box h4 {
+    font-size: 13px;
+    color: var(--text-primary);
+    margin-bottom: 12px;
+}
+
+.input-group {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 14px;
+}
+
+.form-input {
+    flex: 1;
+    background-color: #0a0e1a;
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 6px;
+    padding: 0 12px;
+    color: #fff;
+    font-size: 13px;
+    outline: none;
+}
+
+.redeem-btn {
+    background-color: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.12);
+    color: #fff;
+    padding: 0 16px;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.whatsapp-btn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    background-color: #128c7e;
+    color: #fff;
+    text-decoration: none;
+    padding: 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(18, 140, 126, 0.25);
+}
+
+/* ==========================================\n   GLOBAL PLATFORM BOTTOM NAVIGATION ARCH\n   ========================================== */
+.bottom-nav-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100vw;
+    height: 56px;
+    background-color: var(--surface-card);
+    border-top: 1px solid rgba(255,255,255,0.05);
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    z-index: 8000;
+}
+
+.nav-item {
+    background: transparent;
+    border: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 2px;
+    color: var(--text-secondary);
+    cursor: pointer;
+}
+
+.nav-icon {
+    font-size: 18px;
+    transition: transform 0.2s ease;
+}
+
+.nav-label {
+    font-size: 10px;
+    font-weight: 500;
+}
+
+.nav-item.active {
+    color: var(--accent-gold);
+}
+
+.nav-item.active .nav-icon {
+    transform: translateY(-2px);
+}
+
+/* ==========================================\n   CSS KEYFRAMES DESIGN ENGINE TRANSLATIONS\n   ========================================== */
+@keyframes slideTicker {
+    0% { transform: translateX(100vw); }
+    100% { transform: translateX(-100%); }
+}
+
+@keyframes floatAnimation {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
+@keyframes scaleUp {
+    from { transform: scale(0.85); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+@keyframes fadeInView {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.blur-active {
+    filter: blur(12px);
+    pointer-events: none;
+    transition: filter 0.4s ease;
+}
+
+/* PULSING NEON HIGHLIGHTER TRACKS FOR THE MATCHING MATRIX DIGITS */
+@keyframes neonPulse {
+    from {
+        text-shadow: 0 0 4px #2ecc71, 0 0 10px #2ecc71;
+    }
+    to {
+        text-shadow: 0 0 12px #2ecc71, 0 0 22px #2ecc71;
+    }
+}

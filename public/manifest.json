@@ -1,0 +1,16 @@
+{
+  "short_name": "AstroPredict",
+  "name": "AstroPredict Cosmic Matrix System",
+  "icons": [
+    {
+      "src": "https://www.lotterysambad.com/wp-content/uploads/2023/01/cropped-favicon-192x192.png",
+      "type": "image/png",
+      "sizes": "192x192"
+    }
+  ],
+  "start_url": "/index.html",
+  "background_color": "#0a0e1a",
+  "theme_color": "#141b2d",
+  "display": "standalone",
+  "orientation": "portrait"
+}
